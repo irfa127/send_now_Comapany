@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Illuminate Your Productivity</title>
+    <meta name="description"
+        content="Lumina is a minimalist task management tool designed for clarity and speed. Focus on what matters most.">
+    <!-- Google Fonts: Inter (Body) and Outfit (Headers) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav-logo">Lumina<span>.</span></a>
+
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#contact" class="btn btn-primary nav-btn">Start Free</a></li>
+                </ul>
+                <div class="nav-close" id="navClose">✕</div>
+            </div>
+
+            <div class="nav-toggle" id="navToggle">
+                <div class="hamburger"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section class="home" id="home">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1 class="hero-title">Work with <span class="text-primary">Clarity</span> and Speed</h1>
+                    <p class="hero-description">Lumina simplifies your workflow by removing the noise. Experience the
+                        modern way to manage tasks with your team.</p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary">Get Started</a>
+                        <a href="#features" class="btn btn-outline">See Features</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="lumina-mockup">
+                        <div class="mockup-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="task-line"></div>
+                            <div class="task-line active"></div>
+                            <div class="task-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Designed for Focus</h2>
+                    <p>Powerful tools that don't get in your way.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h3 class="feature-title">Pure UI</h3>
+                        <p>A distraction-free interface that lets your creative work breathe.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">☁️</div>
+                        <h3 class="feature-title">Fast Sync</h3>
+                        <p>Real-time collaboration across all devices without losing a beat.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3 class="feature-title">Secure Space</h3>
+                        <p>Privacy-first architecture ensuring your data stays yours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact section" id="contact">
+            <div class="container">
+                <div class="contact-card">
+                    <div class="text-center">
+                        <h2 class="section-title">Get in Touch</h2>
+                        <p class="contact-subtitle">Have questions? We'd love to hear from you.</p>
+                    </div>
+
+                    <form id="contactForm" class="contact-form" novalidate>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Your Name" required>
+                            <span class="error-msg" id="nameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="email@example.com" required>
+                            <span class="error-msg" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4" placeholder="How can we help?" required></textarea>
+                            <span class="error-msg" id="messageError"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                        <div id="successMsg" class="success-msg">Message sent successfully!</div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Lumina. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#" class="social-link">Twitter</a>
+                <a href="#" class="social-link">LinkedIn</a>
+                <a href="#" class="social-link">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
