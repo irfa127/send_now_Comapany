@@ -1,143 +1,173 @@
 /**
- * LUMINA CORE SCRIPT
- * Handles navigation, scroll effects, and form validation.
+ * LUMINA ULTRA CORE
+ * High-performance motion logic & smooth state management.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
-    initScrollHeader();
-    initFormValidation();
+    initParallax();
+    initRevealSystem();
+    initScrollProgress();
+    initRippleButtons();
+    initValidation();
 });
 
 /**
- * Mobile Navigation Logic
+ * Mobile Drawer & UI Locks
  */
 function initNavigation() {
+    const header = document.getElementById('header');
     const navMenu = document.getElementById('navMenu');
     const navToggle = document.getElementById('navToggle');
     const navClose = document.getElementById('navClose');
-    const navLinks = document.querySelectorAll('.nav-link');
+    const overlay = document.getElementById('menuOverlay');
 
-    // Show Menu
-    if (navToggle) {
-        navToggle.addEventListener('click', () => {
-            navMenu.classList.add('show-menu');
-        });
+    const toggleMenu = (show) => {
+        document.body.classList.toggle('show-menu', show);
+        document.body.style.overflow = show ? 'hidden' : '';
+    };
+
+    if (navToggle) navToggle.addEventListener('click', () => toggleMenu(true));
+    if (navClose || overlay) {
+        [navClose, overlay].forEach(el => el.addEventListener('click', () => toggleMenu(false)));
     }
 
-    // Hide Menu
-    if (navClose) {
-        navClose.addEventListener('click', () => {
-            navMenu.classList.remove('show-menu');
-        });
-    }
-
-    // Hide menu on link click
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            navMenu.classList.remove('show-menu');
-        });
-    });
-}
-
-/**
- * Header Scroll Effect
- * Adds a shadow and background color when the user scrolls.
- */
-function initScrollHeader() {
-    const header = document.getElementById('header');
-
+    // Header Scroll State
     window.addEventListener('scroll', () => {
-        if (window.scrollY >= 50) {
-            header.classList.add('scroll-header');
-        } else {
-            header.classList.remove('scroll-header');
-        }
+        header.classList.toggle('scroll-header', window.scrollY > 50);
     });
 }
 
 /**
- * Professional Form Validation
+ * High-Performance Mouse Parallax (Optimized with RAF)
  */
-function initFormValidation() {
-    const form = document.getElementById('contactForm');
-    const successMsg = document.getElementById('successMsg');
+function initParallax() {
+    const card = document.getElementById('parallaxCard');
+    if (!card || window.innerWidth <= 1024) return;
 
-    if (!form) return;
+    let ticket = null;
+
+    document.addEventListener('mousemove', (e) => {
+        if (ticket) cancelAnimationFrame(ticket);
+
+        ticket = requestAnimationFrame(() => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    });
+
+    // Reset on mouse leave
+    document.addEventListener('mouseleave', () => {
+        card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+    });
+}
+
+/**
+ * Staggered Reveal Logic
+ */
+function initRevealSystem() {
+    const revealItems = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    revealItems.forEach(item => observer.observe(item));
+}
+
+/**
+ * Visual Scroll Progress
+ */
+function initScrollProgress() {
+    const bar = document.getElementById('progressFill');
+    window.addEventListener('scroll', () => {
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (window.scrollY / height) * 100;
+        bar.style.width = `${scrolled}%`;
+    });
+}
+
+/**
+ * Material-style Ripple Effect
+ */
+function initRippleButtons() {
+    const buttons = document.querySelectorAll('.btn-ripple');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            const x = e.clientX - e.target.offsetLeft;
+            const y = e.clientY - e.target.offsetTop;
+
+            const ripple = document.createElement('span');
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.classList.add('ripple-overlay');
+
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+}
+
+/**
+ * High-End Form Handling
+ */
+function initValidation() {
+    const form = document.getElementById('luminaForm');
+    const success = document.getElementById('formSuccess');
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        // Field Definitions
-        const fields = [
-            {
-                id: 'name',
-                errorId: 'nameError',
-                validate: val => val.trim().length >= 2,
-                errorMessage: 'Please enter at least 2 characters.'
-            },
-            {
-                id: 'email',
-                errorId: 'emailError',
-                validate: val => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val),
-                errorMessage: 'Enter a valid email address.'
-            },
-            {
-                id: 'message',
-                errorId: 'messageError',
-                validate: val => val.trim().length >= 10,
-                errorMessage: 'Message should be at least 10 characters.'
-            }
-        ];
+        const data = {
+            name: document.getElementById('name'),
+            email: document.getElementById('email'),
+            message: document.getElementById('message')
+        };
 
-        let isFormValid = true;
+        let isValid = true;
 
-        // Execute Validation
-        fields.forEach(field => {
-            const input = document.getElementById(field.id);
-            const errorElement = document.getElementById(field.errorId);
+        Object.keys(data).forEach(key => {
+            const input = data[key];
+            const isEmail = input.type === 'email';
+            const value = input.value.trim();
 
-            if (!field.validate(input.value)) {
-                errorElement.textContent = field.errorMessage;
-                input.style.borderColor = 'var(--error-color)';
-                isFormValid = false;
+            let fieldValid = value.length > 0;
+            if (isEmail) fieldValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+            if (!fieldValid) {
+                input.parentElement.classList.add('shake');
+                input.style.borderColor = 'var(--accent)';
+                isValid = false;
+                setTimeout(() => input.parentElement.classList.remove('shake'), 400);
             } else {
-                errorElement.textContent = '';
-                input.style.borderColor = 'var(--border-color)';
+                input.style.borderColor = 'var(--primary)';
             }
         });
 
-        // Successful Submission
-        if (isFormValid) {
-            console.log('Form Data:', {
-                name: document.getElementById('name').value,
-                email: document.getElementById('email').value,
-                message: document.getElementById('message').value
-            });
-
-            // UI Feedback
-            form.reset();
-            successMsg.style.display = 'block';
-
-            // Reset borders
-            fields.forEach(f => {
-                document.getElementById(f.id).style.borderColor = 'var(--border-color)';
-            });
-
-            // Auto-hide success message
+        if (isValid) {
+            // Animated Success Transition
+            form.style.opacity = '0';
             setTimeout(() => {
-                successMsg.style.display = 'none';
-            }, 5000);
+                form.style.display = 'none';
+                success.style.display = 'flex';
+                // Trigger success icon scale
+                setTimeout(() => {
+                    success.querySelector('.success-icon').style.transform = 'scale(1.2)';
+                }, 100);
+            }, 400);
         }
     });
 
-    // Real-time validation clear
-    form.querySelectorAll('input, textarea').forEach(input => {
+    // Real-time error cleanup
+    form.querySelectorAll('.input-ctrl').forEach(input => {
         input.addEventListener('input', () => {
-            input.style.borderColor = 'var(--primary)';
-            const errorId = input.id + 'Error';
-            const errorElement = document.getElementById(errorId);
-            if (errorElement) errorElement.textContent = '';
+            input.style.borderColor = 'var(--border)';
         });
     });
 }

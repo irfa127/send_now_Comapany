@@ -82,6 +82,28 @@ Do not overcomplicate the design.
 
 ---
 
+## Step 6 – Premium Motion & Interaction Prompt
+
+Upgrade the project to a premium level:
+- Add a scroll progress bar.
+- Use Intersection Observer for scroll-triggered "reveal" animations.
+- Implement a floating 3D dashboard mockup using CSS transforms.
+- Add micro-interactions like button glows and hover lifts.
+- Professionalize the form with floating labels and haptic-style shake validation.
+
+---
+
+## Step 7 – Ultra-Performance & Advanced Interactions
+
+Final polish for "Senior Intern" level:
+- Implement mouse-move parallax effect optimized with `requestAnimationFrame`.
+- Add material-style ripple effects on button clicks.
+- Enhance the footer to a multi-column corporate layout with live status indicators.
+- Ensure 60fps performance on mobile by optimizing for GPU-accelerated properties (transform/opacity).
+- Implement a body scroll lock logic for the mobile navigation drawer.
+
+---
+
 ## Final Note
 
 I built the project step by step using iterative prompts to improve layout, responsiveness, and JavaScript validation.

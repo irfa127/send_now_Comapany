@@ -4,142 +4,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumina | Illuminate Your Productivity</title>
-    <meta name="description"
-        content="Lumina is a minimalist task management tool designed for clarity and speed. Focus on what matters most.">
-    <!-- Google Fonts: Inter (Body) and Outfit (Headers) -->
+    <title>Lumina | The Future of Productivity</title>
+    <!-- SEO & Meta -->
+    <meta name="description" content="Lumina: Experience the world's most fluid productivity platform for creators.">
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="light-theme">
+    <!-- Progress Indicator -->
+    <div class="scroll-progress">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
     <!-- Navigation -->
     <header class="header" id="header">
         <nav class="nav container">
-            <a href="#" class="nav-logo">Lumina<span>.</span></a>
+            <a href="#" class="nav-brand">Lumina<span>.</span></a>
 
             <div class="nav-menu" id="navMenu">
                 <ul class="nav-list">
-                    <li><a href="#home" class="nav-link">Home</a></li>
-                    <li><a href="#features" class="nav-link">Features</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                    <li><a href="#contact" class="btn btn-primary nav-btn">Start Free</a></li>
+                    <li><a href="#home" class="nav-item active">Home</a></li>
+                    <li><a href="#features" class="nav-item">Features</a></li>
+                    <li><a href="#contact" class="nav-item">Contact</a></li>
+                    <li><a href="#contact" class="btn btn-primary btn-pulse">Start creating</a></li>
                 </ul>
                 <div class="nav-close" id="navClose">✕</div>
             </div>
 
             <div class="nav-toggle" id="navToggle">
-                <div class="hamburger"></div>
+                <div class="hamburger"><span></span><span></span></div>
             </div>
         </nav>
     </header>
 
     <main>
         <!-- Home Section -->
-        <section class="home" id="home">
+        <section class="hero section" id="home">
             <div class="container hero-grid">
-                <div class="hero-content">
-                    <h1 class="hero-title">Work with <span class="text-primary">Clarity</span> and Speed</h1>
-                    <p class="hero-description">Lumina simplifies your workflow by removing the noise. Experience the
-                        modern way to manage tasks with your team.</p>
-                    <div class="hero-btns">
-                        <a href="#contact" class="btn btn-primary">Get Started</a>
-                        <a href="#features" class="btn btn-outline">See Features</a>
+                <div class="hero-info animate-on-load">
+                    <h1 class="hero-title">Elevate Your <span class="gradient-text">Full Potential</span></h1>
+                    <p class="hero-subtitle">The first productivity platform designed for focus. Purely vanilla, purely
+                        powerful, perfectly responsive.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-ripple">Try for free</button>
+                        <button class="btn btn-outline">Watch video</button>
                     </div>
                 </div>
 
-                <div class="hero-visual">
-                    <div class="lumina-mockup">
-                        <div class="mockup-header">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <div class="mockup-body">
-                            <div class="task-line"></div>
-                            <div class="task-line active"></div>
-                            <div class="task-line"></div>
+                <div class="hero-view animate-on-load delay-200">
+                    <div class="perspective-container">
+                        <div class="glasse-card floating-3d" id="parallaxCard">
+                            <div class="mockup-ui">
+                                <div class="mockup-bar"><span></span><span></span><span></span></div>
+                                <div class="mockup-lines">
+                                    <div class="line"></div>
+                                    <div class="line active"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <!-- Background Decoration -->
+            <div class="bg-blob"></div>
         </section>
 
-        <!-- Features Section -->
+        <!-- Features -->
         <section class="features section" id="features">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Designed for Focus</h2>
-                    <p>Powerful tools that don't get in your way.</p>
+                <div class="section-title-wrap reveal">
+                    <h2 class="section-title">Engineered for Motion</h2>
+                    <p>Experience interactions that feel like physical objects.</p>
                 </div>
 
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">✨</div>
-                        <h3 class="feature-title">Pure UI</h3>
-                        <p>A distraction-free interface that lets your creative work breathe.</p>
+                <div class="feature-rows">
+                    <div class="card reveal stagger-1">
+                        <div class="card-border"></div>
+                        <div class="card-icon">⚡</div>
+                        <h3>Instant Response</h3>
+                        <p>Optimized 60fps animations that never stutter on mobile or desktop.</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">☁️</div>
-                        <h3 class="feature-title">Fast Sync</h3>
-                        <p>Real-time collaboration across all devices without losing a beat.</p>
+                    <div class="card reveal stagger-2">
+                        <div class="card-border"></div>
+                        <div class="card-icon">🎨</div>
+                        <h3>Modern Space</h3>
+                        <p>Beautiful glassmorphism effects combined with professional typography.</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🛡️</div>
-                        <h3 class="feature-title">Secure Space</h3>
-                        <p>Privacy-first architecture ensuring your data stays yours.</p>
+                    <div class="card reveal stagger-3">
+                        <div class="card-border"></div>
+                        <div class="card-icon">🧠</div>
+                        <h3>Smart Logic</h3>
+                        <p>Advanced Vanilla JS under the hood for a seamless user experience.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
+        <!-- Form Section -->
         <section class="contact section" id="contact">
             <div class="container">
-                <div class="contact-card">
-                    <div class="text-center">
-                        <h2 class="section-title">Get in Touch</h2>
-                        <p class="contact-subtitle">Have questions? We'd love to hear from you.</p>
+                <div class="form-wrapper reveal">
+                    <div class="form-header">
+                        <h2>Let's talk scale.</h2>
+                        <p>Ready to move your team to Lumina? Send us a message.</p>
                     </div>
 
-                    <form id="contactForm" class="contact-form" novalidate>
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" placeholder="Your Name" required>
-                            <span class="error-msg" id="nameError"></span>
+                    <form id="luminaForm" class="form-grid" novalidate>
+                        <div class="form-field">
+                            <input type="text" id="name" class="input-ctrl" placeholder=" " required>
+                            <label class="label-ctrl">Full Name</label>
+                            <span class="err-msg" id="nameError"></span>
                         </div>
 
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" placeholder="email@example.com" required>
-                            <span class="error-msg" id="emailError"></span>
+                        <div class="form-field">
+                            <input type="email" id="email" class="input-ctrl" placeholder=" " required>
+                            <label class="label-ctrl">Work Email</label>
+                            <span class="err-msg" id="emailError"></span>
                         </div>
 
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" rows="4" placeholder="How can we help?" required></textarea>
-                            <span class="error-msg" id="messageError"></span>
+                        <div class="form-field">
+                            <textarea id="message" class="input-ctrl" placeholder=" " rows="4" required></textarea>
+                            <label class="label-ctrl">How can we help?</label>
+                            <span class="err-msg" id="messageError"></span>
                         </div>
 
-                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-                        <div id="successMsg" class="success-msg">Message sent successfully!</div>
+                        <button type="submit" class="btn btn-primary btn-block btn-ripple">Send Message</button>
                     </form>
+
+                    <div id="formSuccess" class="success-state">
+                        <div class="success-icon">✓</div>
+                        <h3>We've received it!</h3>
+                        <p>Our team will reach out within 24 hours.</p>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container footer-content">
-            <p>&copy; 2026 Lumina. All rights reserved.</p>
-            <div class="footer-socials">
-                <a href="#" class="social-link">Twitter</a>
-                <a href="#" class="social-link">LinkedIn</a>
-                <a href="#" class="social-link">GitHub</a>
+        <div class="container footer-grid">
+            <div class="footer-brand reveal">
+                <a href="#" class="nav-brand">Lumina<span>.</span></a>
+                <p>Empowering creative teams with the world's most fluid productivity platform.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">𝕏</a>
+                    <a href="#" class="social-icon">💼</a>
+                    <a href="#" class="social-icon">🐙</a>
+                </div>
+            </div>
+
+            <div class="footer-links reveal stagger-1">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Releases</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links reveal stagger-2">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links reveal stagger-3">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom container reveal">
+            <p>&copy; 2026 Lumina Productivity Suite. All rights reserved.</p>
+            <div class="footer-status">
+                <span class="status-dot"></span> System Operational
             </div>
         </div>
     </footer>
