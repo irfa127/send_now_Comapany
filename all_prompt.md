@@ -104,6 +104,15 @@ Final polish for "Senior Intern" level:
 
 ---
 
+## Step 8 – Mobile UX & Menu Refinements
+
+Optimizing the mobile experience:
+- Fixed the mobile navigation issue where the menu remained open after clicking a link.
+- Improved the hamburger menu icon styling with pure CSS.
+- Enhanced the mobile drawer layout with better spacing, font sizes, and accessible touch targets.
+
+---
+
 ## Final Note
 
 I built the project step by step using iterative prompts to improve layout, responsiveness, and JavaScript validation.

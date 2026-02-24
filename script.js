@@ -28,9 +28,18 @@ function initNavigation() {
     };
 
     if (navToggle) navToggle.addEventListener('click', () => toggleMenu(true));
+
     if (navClose || overlay) {
-        [navClose, overlay].forEach(el => el.addEventListener('click', () => toggleMenu(false)));
+        [navClose, overlay].forEach(el => {
+            if (el) el.addEventListener('click', () => toggleMenu(false));
+        });
     }
+
+    // Auto-close menu when clicking links
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(item => {
+        item.addEventListener('click', () => toggleMenu(false));
+    });
 
     // Header Scroll State
     window.addEventListener('scroll', () => {
